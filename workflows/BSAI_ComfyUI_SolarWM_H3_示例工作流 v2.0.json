@@ -1,0 +1,813 @@
+{
+  "id": "3f5c9b7f-f0a6-4871-a2c0-93c3be28a10d",
+  "revision": 0,
+  "last_node_id": 21,
+  "last_link_id": 21,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "BSAI_SolarWM_H3_Loader",
+      "pos": [
+        -188.85204432399271,
+        -140.02619121373502
+      ],
+      "size": [
+        594.062068269406,
+        174
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "solar_info",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "SolarWM-H3 加载器 (CUDA 主生成实例 8191)",
+      "properties": {
+        "Node name for S&R": "BSAI_SolarWM_H3_Loader"
+      },
+      "widgets_values": [
+        "fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors",
+        "minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors",
+        1,
+        "solarwm_h3_stage05_adapter_model_comfy_new.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "base_model": "fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors",
+        "turbo_lora": "minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors",
+        "turbo_strength": 1,
+        "solarwm_lora": "solarwm_h3_stage05_adapter_model_comfy_new.safetensors",
+        "solarwm_strength": 1
+      }
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -190.302095705665,
+        81.35002964738281
+      ],
+      "size": [
+        600.3380527131847,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        435.5173950149547,
+        -140.02619121373502
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "正向提示 (CUDA 编码)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "A cinematic live-action orbit shot, hero standing in a neon alley, slow dolly-in, shallow depth of field, 4K, smooth motion."
+      ],
+      "widgets_values_named": {
+        "text": "A cinematic live-action orbit shot, hero standing in a neon alley, slow dolly-in, shallow depth of field, 4K, smooth motion."
+      }
+    },
+    {
+      "id": 4,
+      "type": "EmptyHunyuanLatentVideo",
+      "pos": [
+        437.26438984315024,
+        72.14455053616575
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 19
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyHunyuanLatentVideo",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        1344,
+        768,
+        24,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1344,
+        "height": 768,
+        "length": 24,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 5,
+      "type": "BSAIOrchestratorGate",
+      "pos": [
+        794.547191634271,
+        64.6802356227682
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 3
+        },
+        {
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vae_target",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "CPU 编排门 (水位决策 VAE 分流)",
+      "properties": {
+        "Node name for S&R": "BSAIOrchestratorGate"
+      },
+      "widgets_values": [
+        2500,
+        750
+      ],
+      "widgets_values_named": {
+        "xpu_offload_min_vram": 2500,
+        "cuda_reserve_mb": 750
+      }
+    },
+    {
+      "id": 7,
+      "type": "BSAI_SolarWM_H3_Generate",
+      "pos": [
+        1127.048665231044,
+        -140.02619121373502
+      ],
+      "size": [
+        320,
+        620
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "SolarWM-H3 一键生成 (画线轨迹, 4步蒸馏, CUDA)",
+      "properties": {
+        "Node name for S&R": "BSAI_SolarWM_H3_Generate"
+      },
+      "widgets_values": [
+        -0.02,
+        3,
+        2.8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        42,
+        "randomize",
+        4,
+        "res_multistep",
+        "simple"
+      ],
+      "widgets_values_named": {
+        "orbit_turns": -0.02,
+        "radius": 3,
+        "radius_end": 2.8,
+        "height": 0,
+        "height_end": 0,
+        "start_angle": 0,
+        "pan_speed": 0,
+        "tilt_speed": 0,
+        "look_at_y": 0,
+        "seed": 42,
+        "control_after_generate": "randomize",
+        "steps": 4,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple"
+      }
+    },
+    {
+      "id": 8,
+      "type": "VAELoader",
+      "pos": [
+        -182.2690497779117,
+        233.0692119689437
+      ],
+      "size": [
+        587.8839848779842,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "视频 VAE (供 XPU worker 转发)",
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    {
+      "id": 9,
+      "type": "BSAIVAEDecodeRouter",
+      "pos": [
+        1463.8419737464867,
+        -140.02619121373502
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 10
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "VAE 解码路由 (auto->XPU 8190 worker)",
+      "properties": {
+        "Node name for S&R": "BSAIVAEDecodeRouter"
+      },
+      "widgets_values": [
+        "auto",
+        2500
+      ],
+      "widgets_values_named": {
+        "strategy": "auto",
+        "cuda_free_threshold_mb": 2500
+      }
+    },
+    {
+      "id": 10,
+      "type": "SaveImage",
+      "pos": [
+        1810.0357382386514,
+        -140.02619121373502
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "视频帧输出",
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "BSAI_SolarWM_H3_多硬件协同"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "BSAI_SolarWM_H3_多硬件协同"
+      }
+    },
+    {
+      "id": 19,
+      "type": "PrimitiveFloat",
+      "pos": [
+        -172.63335395610906,
+        389.7502866327523
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "Float (duration)",
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat",
+        "cnr_id": "comfy-core",
+        "ver": "0.29.0",
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        5
+      ],
+      "widgets_values_named": {
+        "value": 5
+      },
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 20,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -89.01712837470343,
+        495.4503269733113
+      ],
+      "size": [
+        307.7494344908471,
+        133.71630630851746
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 18
+        },
+        {
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        },
+        {
+          "label": "expression",
+          "name": "expression",
+          "type": "STRING",
+          "widget": {
+            "name": "expression"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "label": "BOOL",
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression",
+        "cnr_id": "comfy-core",
+        "ver": "0.29.0",
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      ],
+      "widgets_values_named": {
+        "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      },
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 21,
+      "type": "ResolutionSelector",
+      "pos": [
+        56.61856125048084,
+        391.3108158606166
+      ],
+      "size": [
+        316.3553761818845,
+        150
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [
+        {
+          "label": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "label": "megapixels",
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "label": "multiple",
+          "name": "multiple",
+          "type": "INT",
+          "widget": {
+            "name": "multiple"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "width",
+          "name": "width",
+          "type": "INT",
+          "links": [
+            19
+          ]
+        },
+        {
+          "label": "height",
+          "name": "height",
+          "type": "INT",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector",
+        "cnr_id": "comfy-core",
+        "ver": "0.29.0",
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "16:9 (Widescreen)",
+        1,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "16:9 (Widescreen)",
+        "megapixels": 1,
+        "multiple": 32
+      },
+      "bgcolor": "rgba(0,0,0,0)"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      1,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "LATENT"
+    ],
+    [
+      7,
+      3,
+      0,
+      7,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      5,
+      1,
+      7,
+      2,
+      "LATENT"
+    ],
+    [
+      9,
+      7,
+      0,
+      9,
+      1,
+      "LATENT"
+    ],
+    [
+      10,
+      8,
+      0,
+      9,
+      0,
+      "VAE"
+    ],
+    [
+      11,
+      9,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      19,
+      0,
+      20,
+      0,
+      "FLOAT"
+    ],
+    [
+      19,
+      21,
+      0,
+      4,
+      0,
+      "INT"
+    ],
+    [
+      21,
+      21,
+      1,
+      4,
+      1,
+      "INT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "设置时长和画幅比例与分辨率",
+      "bounding": [
+        -185.06749714609185,
+        309.8256981580111,
+        587.1300829761137,
+        254.32384316932138
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8857639002267633,
+      "offset": [
+        321.8589442399848,
+        398.5196244950238
+      ]
+    },
+    "qgn_navigation_groups": [],
+    "qgn_locked": false,
+    "frontendVersion": "1.53.10"
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "7": 9
+  }
+}
